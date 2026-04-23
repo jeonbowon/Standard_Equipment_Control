@@ -355,6 +355,7 @@
   <Import Project="..\packages\SourceGear.sqlite3.3.50.4.2\build\net471\SourceGear.sqlite3.targets" Condition="Exists('..\packages\SourceGear.sqlite3.3.50.4.2\build\net471\SourceGear.sqlite3.targets')" />
   <PropertyGroup>
     <PostBuildEvent>set "DEST=..\..\..\..\..\..\bin"
+if not exist "%25DEST%25" mkdir "%25DEST%25"
 copy /Y "$(TargetPath)"          "%25DEST%25\"
 copy /Y "$(TargetPath).config" "%25DEST%25\"
 copy /Y "$(TargetDir)*.dll"       "%25DEST%25\"</PostBuildEvent>
