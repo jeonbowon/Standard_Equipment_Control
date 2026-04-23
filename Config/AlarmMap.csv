@@ -1,0 +1,174 @@
+1,S,MAIN,EQUIPMENT_CDA_1_FLOW_ALARM,Equipment CDA 1 Flow Alarm,"Check Equipment CDA Utility, Valves"
+2,S,MAIN,EQUIPMENT_CDA_2_FLOW_ALARM,Equipment CDA 2 Flow Alarm,"Check Equipment CDA Utility, Valves"
+3,S,MAIN,EQUIPMENT_CDA_3_FLOW_ALARM,Equipment CDA 3 Flow Alarm,"Check Equipment CDA Utility, Valves"
+4,S,MAIN,EQUIPMENT_CDA_4_FLOW_ALARM,Equipment CDA 4 Flow Alarm,"Check Equipment CDA Utility, Valves"
+5,S,MAIN,EQUIPMENT_DOOR1_ALARM,Equipment Door 1 Open Alarm,Check Door 1 Is Open
+6,S,MAIN,EQUIPMENT_DOOR2_ALARM,Equipment Door 2 Open Alarm,Check Door 2 Is Open
+7,S,MAIN,EQUIPMENT_DOOR3_ALARM,Equipment Door 3 Open Alarm,Check Door 3 Is Open
+8,S,MAIN,EQUIPMENT_DOOR4_ALARM,Equipment Door 4 Open Alarm,Check Door 4 Is Open
+9,S,MAIN,EQUIPMENT_DOOR5_ALARM,Equipment Door 5 Open Alarm,Check Door 5 Is Open
+10,S,MAIN,EQUIPMENT_DOOR6_ALARM,Equipment Door 6 Open Alarm,Check Door 6 Is Open
+11,S,MAIN,EQUIPMENT_DOOR7_ALARM,Equipment Door 7 Open Alarm,Check Door 7 Is Open
+12,S,MAIN,EQUIPMENT_DOOR8_ALARM,Equipment Door 8 Open Alarm,Check Door 8 Is Open
+13,S,MAIN,EQUIPMENT_DOOR9_ALARM,Equipment Door 9 Open Alarm,Check Door 9 Is Open
+14,S,MAIN,EQUIPMENT_EMS1_ALARM,Equipment EMS 1 Alarm,Check EMS 1 Buitton
+15,S,MAIN,EQUIPMENT_EMS2_ALARM,Equipment EMS 2 Alarm,Check EMS 2 Buitton
+16,S,MAIN,EQUIPMENT_EMS3_ALARM,Equipment EMS 3 Alarm,Check EMS 3 Buitton
+17,S,MAIN,EQUIPMENT_EMS4_ALARM,Equipment EMS 4 Alarm,Check EMS 4 Buitton
+18,S,MAIN,EQUIPMENT_EMS5_ALARM,Equipment EMS 5 Alarm,Check EMS 5 Buitton
+19,S,MAIN,EQUIPMENT_EMS6_ALARM,Equipment EMS 6 Alarm,Check EMS 6 Buitton
+20,S,MAIN,EQUIPMENT_EMS7_ALARM,Equipment EMS 7 Alarm,Check EMS 7 Buitton
+21,S,MAIN,EQUIPMENT_EMS8_ALARM,Equipment EMS 8 Alarm,Check EMS 8 Buitton
+22,S,MAIN,EQUIPMENT_EMS9_ALARM,Equipment EMS 9 Alarm,Check EMS 9 Buitton
+23,S,MAIN,EQUIPMENT_LIGHT_CURTAIN_1_ALARM,Equipment Light Curtain 1 Alarm,Check Inport Light Curtain
+24,S,MAIN,EQUIPMENT_LIGHT_CURTAIN_2_ALARM,Equipment Light Curtain 2 Alarm,Check Outport Light Curtain
+25,S,MAIN,EQUIPMENT_DUST_COLLECTOR_MOTOR_OVERLOAD_ALARM,Dust Collector Motor Overload Alarm,Check Dust Collector Moter
+26,S,MAIN,EQUIPMENT_DUST_COLLECTOR_FILTER_ALARM,Dust Collector Filter Alarm,Check Dust Collector Filter
+27,S,MAIN,EQUIPMENT_DUST_COLLECTOR_ALARM,Dust Collector Alarm,Check Dust Collector
+28,S,MAIN,EQUIPMENT_LASER_CONNECT_ALARM,Laser Connect Alarm,Check Laser Condition
+29,S,MAIN,EQUIPMENT_THERMOCON_1_ALARM,Internal sensor value is high temperature,Check The Chiller Controller
+30,S,MAIN,EQUIPMENT_THERMOCON_2_ALARM,Internal sensor value is low temperature,Check The Chiller Controller
+31,S,MAIN,EQUIPMENT_THERMOCON_3_ALARM,unused,Check The Chiller Controller
+32,S,MAIN,EQUIPMENT_THERMOCON_4_ALARM,Chiller output abnormal alarm,Check The Chiller Controller
+33,S,MAIN,EQUIPMENT_THERMOCON_5_ALARM,Temperature upper limit alarm,Check The Chiller Controller
+34,S,MAIN,EQUIPMENT_THERMOCON_6_ALARM,Temperature lower limit alarm,Check The Chiller Controller
+35,S,MAIN,EQUIPMENT_THERMOCON_7_ALARM,Thermostat alarm,Check The Chiller Controller
+36,S,MAIN,EQUIPMENT_THERMOCON_8_ALARM,Power abnormal alarm,Check The Chiller Controller
+37,S,MAIN,EQUIPMENT_THERMOCON_9_ALARM,External sensor abnomal alarm,Check The Chiller Controller
+38,S,MAIN,EQUIPMENT_THERMOCON_10_ALARM,Internal sensor abnomal alarm,Check The Chiller Controller
+39,S,MAIN,EQUIPMENT_THERMOCON_11_ALARM,AutoTune alarm,Check The Chiller Controller
+40,S,MAIN,EQUIPMENT_THERMOCON_12_ALARM,Level switch alarm,Check The Chiller Controller
+100,S,IN_PORT,IN_PORT_FRONT_ALIGNER_ON_ALARM,In Port Front Aligner On Alarm,"Check In Port Front Aligner On Sensor, Sol"
+101,S,IN_PORT,IN_PORT_SIDE_ALIGNER_ON_ALARM,In Port Side Aligner On Alarm,"Check In Port Side Aligner On Sensor, Sol"
+102,S,IN_PORT,IN_PORT_FRONT_ALIGNER_OFF_ALARM,In Port Front Aligner Off Alarm,"Check In Port Front Aligner Off Senosr, Sol"
+103,S,IN_PORT,IN_PORT_SIDE_ALIGNER_OFF_ALARM,In Port Side Aligner Off Alarm,"Check In Port Side Aligner Off Sensor, Sol"
+104,S,IN_PORT,IN_PORT_Z_MOVE_UP_ALARM,In Port Z Axis Up Alalrm,"Check In Port Z Axis Up Sensor, Sol"
+105,S,IN_PORT,IN_PORT_Z_MOVE_DOWN_ALARM,In Port Z Axis Down Alalrm,"Check In Port Z Axis Down Sensor, Sol"
+106,S,IN_PORT,IN_PORT_Z_MOVE_DOWN_TIME_OUT_ALARM,In Port Z Axis Down Time Out Alalrm,Check In Port Z Axis Motor Driver or CP
+107,S,IN_PORT,IN_PORT_Z_HOME_ALARM,In Port Z Home Alarm,Check In Port Z Axis Motor Driver or CP
+108,S,IN_PORT,IN_PORT_Z_MOVE_ALARM,In Port Z Move Alalrm,Check In Port Z Axis Motor Driver or CP
+109,S,IN_PORT,IN_PORT_TRAY_PICKER_UP_ALARM,In Port Tray Picker Up Alarm,Check In Port Tray Picker Z Axis Motor Driver
+110,S,IN_PORT,IN_PORT_TRAY_PICKER_DOWN_ALARM,In Port Tray Picker Down Alarm,Check In Port Tray Picker Z Axis Motor Driver
+111,S,IN_PORT,IN_PORT_LOT_DATA_ALARM,In Port Lot Data Alarm,Check In Port Lot Data
+112,S,IN_PORT,IN_PORT_INTERLOCK_SHUTTLE_SAFETY_POS_ALARM,In Port Tray Shuttle Safety Pos Alarm,"Check In Port Tray Shuttle Safety Pos, Motor Driver"
+113,S,IN_PORT,IN_PORT_TRAY_TOP_SENSOR_ALARM,In Port Tray Top Sensor Alarm,"Check In Port Tray Top Sensor, Z Axis Motor Position"
+114,S,IN_PORT,IN_PORT_SEPERATOR_UP_ALARM,In Port Seperator Up Alarm,"Check In Port Seperator Up Sensor, Sol Status"
+115,S,IN_PORT,IN_PORT_SEPERATOR_DOWN_ALARM,In Port Seperator Down Alarm,"Check In Port Seperator Down Sensor, Sol Status"
+116,S,IN_PORT,IN_PORT_SEPERATOR_FORWARD_ALARM,In Port Seperator Forward Alarm,"Check In Port Seperator Forward Sensor, Sol Status"
+117,S,IN_PORT,IN_PORT_SEPERATOR_BACKWARD_ALARM,In Port Seperator Backward Alarm,"Check In Port Seperator Backward Sensor, Sol Status"
+118,S,IN_PORT,IN_PORT_CV_MOVE_TIME_OUT_ALARM,In Port Conveyer Move Time Out Alarm,"Check In Port Conveyer Move Time Out, Sol Status"
+119,S,IN_PORT,IN_PORT_TRAY_DETECT_ALARM,In Port Tray Detect Alarm,Check Detect Tray
+120,S,IN_PORT,IN_PORT_TRAY_PICKER_VACUUM_ALARM,In Port Tray Picker Vacuum Alarm,Check Tray Picker Vacuum
+121,S,IN_PORT,IN_PORT_PRESS_DOOR_OPEN_ALARM,In Port Press Door Open Alarm,Check Door Open Button
+122,S,IN_PORT,IN_PORT_PRESS_TRAY_IN_ALARM,In Port Press Tray In Alarm,Check Tray In Button
+123,S,IN_PORT,IN_PORT_PRESS_DOOR_CLOSE_ALARM,In Port Press Door Close Alarm,Check Door Close Button
+200,S,OUT_PORT,OUT_PORT_Z_HOME_ALARM,Out Port Z Home Alarm,Check Out Port Z Axis Motor Driver
+201,S,OUT_PORT,OUT_PORT_Z_MOVE_ALARM,Out Port Z Move Alarm,Check Out Port Z Axis Motor Driver
+202,S,OUT_PORT,OUT_PORT_Z_MOVE_UP_ALARM,Out Port Z Move Up Alarm,Check Out Port Z Axis Motor Driver
+203,S,OUT_PORT,OUT_PORT_Z_MOVE_DOWN_ALARM,Out Port Z Move Down Alarm,Check Out Port Z Axis Motor Driver
+204,S,OUT_PORT,OUT_PORT_Z_TRAY_DETECT_ALARM,Out Port Z Tray Detect Alarm,Check Out Port Z Tray Loading Sensor Alarm
+205,S,OUT_PORT,OUT_PORT_SHUTTLE_IS_NOT_SAFE_POS,Out Port Shuttle Is Not Safe Alarm,Check Out Port Shuttle Is Safety Position
+206,S,OUT_PORT,OUT_PORT_Z_TRAY_VACUUM_ON_ALARM,Out Port Z Tray Vacuum On Alarm,Check Out Port Picker Vacuum On Alarm
+207,S,OUT_PORT,OUT_PORT_PICKER_UP_ALARM,Out Port Picker Up Alarm,Check Out Port Picker Up Sensor
+208,S,OUT_PORT,OUT_PORT_PICKER_DOWN_ALARM,Out Port Picker Down Alarm,Check Out Port Picker Down Sensor
+209,S,OUT_PORT,OUT_PORT_PICKER_DOWN_TRAY_NOT_DETECT_ALARM,Out Port Picker Down Tray Not Detect Alarm,Check Out Port Picker Loading Sensor or Tray Is Exist
+210,S,OUT_PORT,OUT_PORT_CV_MOVE_TIME_OUT_ALARM,Out Port Conveyer Move Out Alarm,Check Out Port Conveyer Motor Driver
+211,S,OUT_PORT,OUT_PORT_FRONT_ALIGNER_ON_ALARM,Out Port Front Aligner On Alarm,Check Out Port Front Aligner On Alarm
+212,S,OUT_PORT,OUT_PORT_FRONT_ALIGNER_OFF_ALARM,Out Port Front Alinger Off Alarm,Check Out Port Front Aligner Off Alarm
+213,S,OUT_PORT,OUT_PORT_SIDE_ALIGNER_ON_ALARM,Out Port Side Aligner On Alarm,Check Out Port Side Aligner On Alarm
+214,S,OUT_PORT,OUT_PORT_SIDE_ALIGNER_OFF_ALARM,Out Port Side Alinger Off Alarm,Check Out Port Side Aligner Off Alarm
+215,S,OUT_PORT,OUT_PORT_TRAY_LANDING_ERROR_ALARM,Out Port Tray Landing Error Alarm,Check Out Port Tray Sensor
+216,S,OUT_PORT,OUT_PORT_EXIST_TRAY_ALARM,Out Port Exist Tray Alarm,Check Out Port Tray
+300,S,LD_CELL_PICKER,LD_CELL_PICKER_DOWN_ALARM,Ld Cell Picker Down Alarm,Check Ld Cell Picker Down Sensor
+301,S,LD_CELL_PICKER,LD_CELL_PICKER_VACUUM_ON_ALARM,Ld Cell Picker Vacuum On Alarm,Check Ld Cell Picker Vacuum On Sensor
+302,S,LD_CELL_PICKER,LD_CELL_PICKER_Z_ALARM,Ld Cell Picker Z Axis Alarm,Check Ld Cell Picker Z Axis Motor And Driver
+303,S,LD_CELL_PICKER,LD_CELL_PICKER_X_ALARM,Ld Cell Picker X Axis Alarm,Check Ld Cell Picker X Axis Motor And Driver
+304,S,LD_CELL_PICKER,LD_CELL_PICKER_T_ALARM,Ld Cell Picker T Axis Alarm,Check Ld Cell Picker T Axis Motor And Driver
+305,S,LD_CELL_PICKER,LD_CELL_PICKER_CELL_DATA_ALARM,Ld Cell Picker Cell Data Alarm,Check Ld Cell Picker Cell Data
+306,S,LD_CELL_PICKER,LD_CELL_PICKER_UP_ALARM,Ld Cell Picker Up Alarm,Check Ld Cell Picker Z Axis Motor And Driver
+307,S,LD_CELL_PICKER,LD_CELL_PICKER_CELL_CHECK_ALARM,Ld Cell Picker Cell Check Alarm,Check Ld Cell Picker Loading Sensor or Cell Exist
+308,S,LD_CELL_PICKER,LD_CELL_PICKER_SHUTTLE_DATA_ALARM,Ld Cell Picker Shuttle Data Alarm,Check Ld Cell Picker Shuttle Data
+309,S,LD_CELL_PICKER,LD_CELL_PICKER_UNDEFINED_POS_ALARM,Ld Cell Picker Undefined Pos Alarm,Check Ld Cell Picker Position Define in SW
+310,S,LD_CELL_PICKER,LD_CELL_PICKER_PREALIGN_CAM_POSITION_ALARM,PreAlign Camera Position Interlock,Check PreAlign Position
+311,S,LD_CELL_PICKER,LD_CELL_PREALIGN_VACUUM_ON_ALARM,PreAlign Stage Vauum Alarm,Check PreAlign Stage Vacuum
+312,S,LD_CELL_PICKER,LD_CELL_STAGE_LOAD_POSITION_ALARM,Ld Cell Picker Check Stage Load Position Alarm,Check Stage Load Position
+400,S,TRAY_SHUTTLE,TRAY_SHUTTLE_HOME_ALARM,Tray Shuttle Home Alarm,Check Tray Shuttle Axis Motor And Driver
+401,S,TRAY_SHUTTLE,TRAY_SHUTTLE_ALIGN_ON_ALARM,Tray Shuttle Align On Alarm,Check Tray Shuttle Align On Sensor
+402,S,TRAY_SHUTTLE,TRAY_SHUTTLE_ALIGN_OFF_ALARM,Tray Shuttle Align Off Alarm,Check Tray Shuttle Align Off Sensor
+403,S,TRAY_SHUTTLE,TRAY_SHUTTLE_PORT_PICKER_UP_ALARM,Tray Shuttle Port Picker Up Alarm,Check Tray Shuttle Port Picker Up Sensor
+404,S,TRAY_SHUTTLE,TRAY_SHUTTLE_MOVE_ALARM,Tray Shuttle Move Alarm,Check Tray Shuttle Axis Motor And Driver
+405,S,TRAY_SHUTTLE,TRAY_SHUTTLE_MOVE_INTERLOCK_ALARM,Tray Shuttle Move Interlock Alarm,Check Tray Shuttle Axis Move Interlock Alarm
+406,S,TRAY_SHUTTLE,TRAY_SHUTTLE_VACUUM_ON_ALARM,Tray Shuttle Vacuum On Alarm,Check Tray Shuttle Vacuum On Sensro
+407,S,TRAY_SHUTTLE,TRAY_SHUTTLE_IN_PICKER_ALARM,Tray Shuttle In Port Picker Alarm,Check In Port Picker Vacuum
+408,S,TRAY_SHUTTLE,TRAY_SHUTTLE_EXIST_TRAY_ALARM,Tray Shuttle Exist Tray Alarm,Check Shuttle Exist Sensor
+500,S,PREALIGN,PREALIGN_CELL_DATA_ALARM,PreAlign Cell Data Alarm,Check PreAlign Cell Data
+501,S,PREALIGN,PREALIGN_STAGE_X_ALARM,PreAlign Stage X Alarm,Check PreAlign Stage X Axis Motor or Driver
+502,S,PREALIGN,PREALIGN_STAGE_Y_ALARM,PreAlign Stage Y Alarm,Check PreAlign Stage Y Axis Motor or Driver
+503,S,PREALIGN,PREALIGN_STAGE_T_ALARM,PreAlign Stage T Alarm,Check PreAlign Stage T Axis Motor or Driver
+504,S,PREALIGN,PREALIGN_CAM_X_MOVE_ALARM,PreAlign Cam X Move Alarm,Check PreAlign Cam X Axis Motor or Driver
+505,S,PREALIGN,PREALIGN_CAM_Y_MOVE_ALARM,PreAlign Cam Y Move Alarm,Check PreAlign Cam Y Axis Motor or Driver
+506,S,PREALIGN,PREALIGN_CAM_X_HOME_ALARM,PreAlign Cam X Home Alarm,Check PreAlign Cam X Axis Motor or Driver
+507,S,PREALIGN,PREALIGN_CAM_Y_HOME_ALARM,PreAlign Cam Y Home Alarm,Check PreAlign Cam Y Axis Motor or Driver
+508,S,PREALIGN,PREALIGN_CAM_XY_MOVE_ALARM,PreAlign Cam XY Move Alarm,Check PreAlign Cam XY Axist Motor or Driver
+509,S,PREALIGN,PREALIGN_CAM_XYT_MOVE_ALARM,PreAlign Cam XYT Move Alarm,Check PreAlign Cam XYT Axis Motor or Driver
+510,S,PREALIGN,PREALIGN_STAGE_X_HOME_ALARM,PreAlign Stage X Home Alarm,Check PreAlign Stage X Axis Motor or Driver
+511,S,PREALIGN,PREALIGN_STAGE_X_MOVE_ALARM,PreAlign Stage X Move Alarm,Check PreAlign Stage X Axis Motor or Driver
+512,S,PREALIGN,PREALIGN_STAGE_Y_HOME_ALARM,PreAlign Stage Y Home Alarm,Check PreAlign Stage Y Axis Motor or Driver
+513,S,PREALIGN,PREALIGN_STAGE_Y_MOVE_ALARM,PreAlign Stage Y Move Alarm,Check PreAlign Stage Y Axis Morot or Driver
+514,S,PREALIGN,PREALIGN_STAGE_T_HOME_ALARM,PreAlign Stage T Home Alarm,Check PreAlign Stage T Axis Motor or Driver
+515,S,PREALIGN,PREALIGN_STAGE_T_MOVE_ALARM,PreAlign Stage T Move Alarm,Check PreAlign Stage T Axis Motor or Driver
+516,S,PREALIGN,PREALIGN_STAGE_VACUUM_ON_ALARM,PreAlign Stage Vacuum On Alarm,Check PreAlign Stage Vacuum Sensor or Vacuum Pump Is Running
+517,S,PREALIGN,PREALIGN_STAGE_CELL_DATA_ALARM,PreAlign Stage Cell Data Alarm,Checck PreAlign Stage Cell Data
+518,S,PREALIGN,PREALIGN_STAGE_LD_CELL_PICKER_POS_ALARM,PreAlign Stage LD Cell Picker Position Interlock,Check LC Cell Picker Position
+519,S,PREALIGN,PREALIGN_STAGE_EXIST_PANEL,PreAlign Stage Exist Panel,Check Exist Panel In PreAlign Stage
+600,S,CUTTING_STAGE,CUTTING_STAGE_VACUUM_ON_ALARM,Cutting Stage Vacuum On Alarm,Check Cutting Stage Vacuum Sensor or Vacuum Pump Is Running
+601,S,CUTTING_STAGE,CUTTING_STAGE_X_HOME_ALARM,Cutting Stage X Axis Home Alarm,Check Cutting Stage X Axis Motor or Driver
+602,S,CUTTING_STAGE,CUTTING_STAGE_X_MOVE_ALARM,Cutting Stage X Axis Move Alarm,Check Cutting Stage X Axis Motor or Driver
+603,S,CUTTING_STAGE,CUTTING_STAGE_Y_HOME_ALARM,Cutting Stage Y Axis Home Alarm,Check Cutting Stage Y Axis Motor or Driver
+604,S,CUTTING_STAGE,CUTTING_STAGE_Y_MOVE_ALARM,Cutting Stage Y Axis Move Alarm,Check Cutting Stage Y Axis Motor or Driver
+605,S,CUTTING_STAGE,CUTTING_STAGE_Z_HOME_ALARM,Cutting Stage Z Axis Home Alarm,Check Cutting Stage Z Axis Motor or Driver
+606,S,CUTTING_STAGE,CUTTING_STAGE_Z_MOVE_ALARM,Cutting stage Z Axis Move Alarm,Check Cutting Stage Z Axis Motor or Driver
+607,S,CUTTING_STAGE,CUTTING_STAGE_XY_MOVE_ALARM,Cutting Stage XY Axis Move Alarm,Check Cutting Stage XY Axis Motor or Driver
+608,S,CUTTING_STAGE,CUTTING_STAGE_VISION_ALIGN_COMMUNICATION_ALARM,Cutting Stage Vision Align Communication Alarm,Check Cutting Stage Vision Align SW Is Running
+609,S,CUTTING_STAGE,CUTTING_STAGE_GRIPPER_HOME_ALARM,Cutting Stage Gripper Home Alarm,Check Cutting Stage Gripper Axis Motor or Driver
+610,S,CUTTING_STAGE,CUTTING_STAGE_GRIPPER_MOVE_ALARM,Cutting Stage Gripper Move Alarm,Check Cutting Stage Gripper Axis Motor or Driver
+611,S,CUTTING_STAGE,CUTTING_STAGE_GRIPPER_OPEN_ALARM,Cutting Stage Gripper Open Alarm,Check Cutting Stage Gripper Open Sensor or Sol
+612,S,CUTTING_STAGE,CUTTING_STAGE_GRIPPER_CLOSE_ALARM,Cutting Stage Gripper Close Alarm,Check Cutting Stage Gripper Close Sensor or Sol
+613,S,CUTTING_STAGE,CUTTING_STAGE_CELL_DATA_ALARM,Cutting Stage Cell Data Alarm,Check Cutting Stage Cell Data
+614,S,CUTTING_PROCESS,CUTTING_PROCESS_Z_ALARM,Cutting Process Axis Z Move Alarm,Check Z Motion
+615,S,CUTTING_BCR,CUTTING_BCR_READ_ALARM,Cutting BCR Read Alarm,Check BCR
+616,S,CUTTING_LASER_ATTENUATOR,CUTTING_LASER_ATTENUATOR_ALARM,Cutting Laser Attenuator Alarm,Check Laser Communication(no response)
+617,S,CUTTING_SCANNER,CUTTING_SCANNER_MOVE_ALARM,Cutting Scanner Move Alarm,Check Scanner Status
+618,S,CUTTING_STAGE_Y,CUTTING_STAGE_Y_UNLOAD_MOVE_ALARM,Cutting Stage Y Unload Position Move Alarm,Check Stage Y Position.
+619,S,CUTTING_STAGE,CUTTING_STAGE_SCANNER_MOVE_ALARM,Cutting Stage Scanner Move Alarm,Check Scanner Condition
+620,S,CUTTING_STAGE,CUTTING_STAGE_POWERMAX_INIT_ALARM,Cutting Stage PowerMax Init Alarm,Check Powermeter Sensor
+621,S,CUTTING_STAGE,CUTTING_STAGE_LASER_SHUTTER_OPEN_ALARM,Laser Connect Alarm(Shutter Open Fail),Check Laser Interface
+622,S,CUTTING_STAGE,CUTTING_STAGE_LASER_SHUTTER_CLOSE_ALARM,Laser Connect Alarm(Shutter Close Fail),Check Laser Interface
+623,S,CUTTING_STAGE,CUTTING_STAGE_LASER_POWERCHECK_RANGE_ALARM,Cutting Stage Laser Power Check Range Alarm,Check Laser Power
+700,S,SCRAPPER,SCRAPPER_X_HOME_ALARM,Scrapper X Axis Home Alarm,Check Scrapper X Axis Motor or Driver
+701,S,SCRAPPER,SCRAPPER_Z_HOME_ALARM,Scrapper Z Axis Home Alarm,Check Scrapper Z Axis Motor or Driver
+702,S,SCRAPPER,SCRAPPER_X_MOVE_ALARM,Scrapper X Axis Move Alarm,Check Scrapper X Axis Motor or Driver
+703,S,SCRAPPER,SCRAPPER_Z_MOVE_ALARM,Scrapper Z Axis Move Alarm,Check Scrapper Z Axis Motor or Driver
+704,S,SCRAPPER,SCRAPPER_Z_MOVE_INTERLOCK_ALARM,Scrapper Z Axis Move Alarm,Check Scrapper Z Axis Motor or Driver
+705,S,SCRAPPER,SCRAPPER_GRIPPER_HOME_ALARM,Scrapper Gripper Home Alarm,Check Scrapper Gripper Motor or Driver
+706,S,SCRAPPER,SCRAPPER_GRIPPER_MOVE_ALARM,Scrapper Z Axis is Not Up Status Alarm,Check Scrapper Z Axis Is Not Up
+707,S,SCRAPPER,SCRAPPER_GRIPPER_OPEN_ALARM,Scrapper Gripper Open Alarm,Check Scrapper Gripper Open Sensor
+708,S,SCRAPPER,SCRAPPER_GRIPPER_CLOSE_ALARM,Scrapper Gripper Close Alarm,Check Scrapper Gripper Close Sensor
+709,S,SCRAPPER,SCRAPPER_GRIPPER_FORWARD_ALARM,Scrapper Gripper Forward Alarm,Check Scrapper Gripper Forward Sensor
+710,S,SCRAPPER,SCRAPPER_GRIPPER_BACKWARD_ALARM,Scrapper Gripper Backward Alarm,Check Scrapper Gripper Backward Sensor
+711,S,SCRAPPER,SCRAPPER_X_SAFETY_POS_ALARM,Scrapper X Axis Safety Pos Alarm,Check Scrapper X Axis Position is Safety Pos
+712,S,SCRAPPER,SCRAPPER_CHECK_ALARM,Scrapper Check Alarm,Check Scrapper Sensor
+800,S,ULD_CELL_PICKER,ULD_CELL_PICKER_Z_ALARM,Uld Cell Picker Z Axis Alarm,Check Uld Cell Picker Z Axis Motor or Driver
+801,S,ULD_CELL_PICKER,ULD_CELL_PICKER_X_ALARM,Uld Cell Picker X Axis Alarm,Check Uld Cell Picker X Axis Motor or Driver
+802,S,ULD_CELL_PICKER,ULD_CELL_PICKER_T_ALARM,Uld Cell Picker T Axis Alarm,Check Uld Cell Picker T Axis Motor or Driver
+803,S,ULD_CELL_PICKER,ULD_CELL_PICKER_UNDEFINED_POS_ALARM,Uld Cell Picker Undefined Pos Alarm,Check Uld Cell Picker Position Enum in SW
+804,S,ULD_CELL_PICKER,ULD_CELL_PICKER_CELL_DATA_ALARM,Uld Cell Picker Cell Data Alarm,Check Uld Cell Picker Cell Data
+805,S,ULD_CELL_PICKER,ULD_CELL_PICKER_X_INTERLOCK_ALARM,Uld Cell Picker X Interlock Alarm,"Check Scrapper Position, or Uld Cell Picker Motor Status"
+806,S,ULD_CELL_PICKER,ULD_CELL_PICKER_VACUUM_ALARM,Uld Cell Picker Vacuum Alarm,Check Uld Picker Vacuum
+807,S,ULD_CELL_PICKER,ULD_CELL_EXIST_IN_SCRAB_STAE_ALARM,Uld Cell Exist In Scrab Stage Alarm,Check Cell In Scrab Stage
+900,S,VISION_SW,VISION_SW_ALIGNED_DATA_ALARM,Vision SW Aligned Data Alarm,Check Vision SW Aligned Data
+901,S,VISION_SW,VISION_SW_COMMUNICATION_ALARM,Vision SW Communication Alarm,Check Vision SW Is Running
+902,S,VISION_SW,VISION_SW_MEASURE_RESPONSE_ALARM,Vision SW Measure Response Alarm,Check Vision SW Measure Response
+903,S,VISION,VISION_SW_EMPTY_DATA,Vision SW Empty Data,Check Vision Response
+904,S,VISION,VISION_PREALIGN_GRAB_FAIL_ALARM,Vision PreAlign Grab Fail,Check Vision PreAlign Mark Match
+905,S,VISION,VISION_CUTTINGSTAGE_GRAB_FAIL_ALARM,Vision CuttingStage Grab Fail,Check Vision Align Mark Match
