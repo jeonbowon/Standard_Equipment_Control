@@ -68,7 +68,8 @@ namespace TrimControl.Common
         {            
             XIniFile ini = new XIniFile(TnbDefine.Config_Path);
                         
-            ini.SetInt("SYSTEM", "LOG_DELETE_PERIODS", LogDeletePeriods);
+            ini.SetString("SYSTEM", "LOG_PATH",            LogPath ?? string.Empty);
+            ini.SetInt("SYSTEM",    "LOG_DELETE_PERIODS", LogDeletePeriods);
             ini.SetInt("SYSTEM", "LANGUAGE", LanguageType);
             for (int i = 0; i < DelayTimes.Length; i++)
             {
@@ -80,7 +81,8 @@ namespace TrimControl.Common
         {
             var ini = new XIniFile(TnbDefine.Config_Path);
                         
-            LogDeletePeriods    = ini.GetInt("SYSTEM", "LOG_DELETE_PERIODS", LogDeletePeriods);
+            LogPath          = ini.GetString("SYSTEM", "LOG_PATH",            LogPath ?? string.Empty);
+            LogDeletePeriods = ini.GetInt("SYSTEM",    "LOG_DELETE_PERIODS", LogDeletePeriods);
             PmPassword          = ini.GetInt("SYSTEM", "PM_PASSWORD", PmPassword);
             LanguageType        = ini.GetInt("SYSTEM", "LANGUAGE", LanguageType);
             for (int i = 0; i < DelayTimes.Length; i++)

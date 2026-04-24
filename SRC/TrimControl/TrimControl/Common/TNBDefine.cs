@@ -19,15 +19,15 @@ namespace TrimControl.Common
         public static bool SimulationMode { get; }      = _sim;
         public static bool DryRunMode { get; }          = _dry;
 
-        public static string BasePath { get; } = @"D:\Applications#\SEM_Trimmer\";
-        public static string Config_Path => $"{BasePath}Config\\Config.cfg";        
-        public static string Teaching_Path => $"{BasePath}Config\\Teaching.cfg";
-        public static string AlarmMap_Path => $"{BasePath}Config\\AlarmMap.csv";
-        public static string DataBase_Path => $"{BasePath}Config\\Trimming.db";
-        public static string Animation_Path => $"{BasePath}Config\\Animation.cfg";
-        public static string Image_Path => $"{BasePath}Config\\Image\\";
-        public static string Recipe_Path => $"{BasePath}Recipe\\";
-        public static string Log_Path => $"{BasePath}Log\\";
+        public static string BasePath      => XCommon.BasePath;
+        public static string Config_Path   => XCommon.ConfigPath + "Config.cfg";
+        public static string Teaching_Path => XCommon.ConfigPath + "Teaching.cfg";
+        public static string AlarmMap_Path => XCommon.ConfigPath + "AlarmMap.csv";
+        public static string DataBase_Path => XCommon.ConfigPath + "Trimming.db";
+        public static string Animation_Path => XCommon.ConfigPath + "Animation.cfg";
+        public static string Image_Path    => XCommon.ConfigPath + @"Image\";
+        public static string Recipe_Path   => XCommon.BasePath   + @"Recipe\";
+        public static string Log_Path      => XCommon.Log_Path;
         #endregion
 
         private static MainFrame _MainForm = null;
@@ -45,10 +45,7 @@ namespace TrimControl.Common
 
         public static void InitGuiLog()
         {
-            DirectoryInfo di = new DirectoryInfo(Log_Path);
-            if (!di.Exists) di.Create();
-
-            _GuiLog.OpenText(Log_Path, "GUI_LOG");
+            _GuiLog.OpenText(XCommon.Log_Path, "GUI_LOG");
         }
         public static void SetGuiLog(string strMsg)
         {

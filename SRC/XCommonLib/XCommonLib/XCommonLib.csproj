@@ -183,7 +183,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>set "DEST=D:\Applications#\SEM_Trimmer\Lib"
+    <PostBuildEvent>set "DEST=$(ProjectDir)..\..\..\Lib"
 if not exist "%25DEST%25" mkdir "%25DEST%25"
 
 copy /Y "$(TargetPath)"        "%25DEST%25\"

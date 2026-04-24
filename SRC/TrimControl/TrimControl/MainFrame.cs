@@ -35,7 +35,7 @@ namespace TrimControl
         private MaintenanceForm _maintenanceForm;
         private ConfigForm _configForm;
         private HistoryForm _historyForm;
-        private ZMainSequence _mainSequence = new ZMainSequence();
+        private ZMainSequence _mainSequence;
 
         // 화면 전환 버튼 팔레트
         private readonly Color BtnIdleBack = Color.FromArgb(240, 240, 250); // White보다 부드러운 밝은 회색
@@ -59,10 +59,19 @@ namespace TrimControl
             ZRecipe zRecipe = ZRecipe.Instance;
             ZConfig.Instance.Read();
 
-            Thread.Sleep(1000);
-
             TnbDefine.SetMainForm(this);
 
+            if (!XCommon.SetLogPath(ZConfig.Instance.System.LogPath))
+                TnbDefine.ShowNotifyMsg(
+                    $"[설정 오류] 로그 경로를 찾을 수 없습니다.\n" +
+                    $"지정 경로: {ZConfig.Instance.System.LogPath}\n" +
+                    $"기본 경로를 사용합니다: {XCommon.Log_Path}");
+
+            Directory.CreateDirectory(XCommon.Log_Path);
+
+            Thread.Sleep(1000);
+
+            _mainSequence = new ZMainSequence();
             _mainSequence.SetParentForm(this);
             _mainSequence.InitSequence();
             _mainSequence.Start();

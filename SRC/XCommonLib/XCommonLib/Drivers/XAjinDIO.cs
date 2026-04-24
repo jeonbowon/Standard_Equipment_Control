@@ -55,7 +55,7 @@ namespace XCommonLib.Drivers
 
         public XAjinDIO()
         {
-            var logDir = @"D:\Applications#\SEM_Trimmer\Log\Driver";            
+            var logDir = Path.Combine(XCommon.Log_Path, "Driver");
             if (!Directory.Exists(logDir)) Directory.CreateDirectory(logDir);
 
             _log = new XLog();

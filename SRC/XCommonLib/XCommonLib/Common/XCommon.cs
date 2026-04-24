@@ -55,9 +55,13 @@ namespace XCommonLib.Common
         public static bool Simulation_Ajin { get; } = true;
         public static bool _NoCheck_HomeDone = true;
         
-        public static string BasePath { get; } = @"D:\Applications#\SEM_Trimmer\Config\";
-        public static string IO_Path => $"{BasePath}IO\\";
-        public static string Motion_Path => $"{BasePath}Motion\\";
+        public static string BasePath    { get; } = FindPlatformRoot();
+        public static string ConfigPath  { get; } = Path.Combine(BasePath, "Config") + @"\";
+        private static string _logPath   = Path.Combine(BasePath, "Log") + @"\";
+        public static string Log_Path    => _logPath;
+        public static string LibPath     { get; } = Path.Combine(BasePath, "Lib")    + @"\";
+        public static string IO_Path     => Path.Combine(ConfigPath, "IO")     + @"\";
+        public static string Motion_Path => Path.Combine(ConfigPath, "Motion") + @"\";
 
         private static int m_nUser_Level = 0;
         private static Show_Msg_Form m_NotifyMsgForm = new Show_Msg_Form();
@@ -254,6 +258,30 @@ namespace XCommonLib.Common
                 return "";
             }
             return "";
+        }
+
+        public static bool SetLogPath(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return true;
+            if (!Directory.Exists(path)) return false;
+            _logPath = path.TrimEnd('\\') + @"\";
+            return true;
+        }
+
+        private static string FindPlatformRoot()
+        {
+            var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (dir != null)
+            {
+                bool hasBin = Directory.Exists(Path.Combine(dir.FullName, "Bin"));
+                bool hasLib = Directory.Exists(Path.Combine(dir.FullName, "Lib"));
+                if (hasBin && hasLib)
+                    return dir.FullName + @"\";
+                dir = dir.Parent;
+            }
+            throw new DirectoryNotFoundException(
+                $"Platform root not found above '{AppDomain.CurrentDomain.BaseDirectory}'. " +
+                "Expected sibling folders 'Bin' and 'Lib'.");
         }
     }
 
