@@ -4,7 +4,8 @@
       "Bash(claude doctor *)",
       "PowerShell(Get-Item *)",
       "Bash(grep *)",
-      "Bash(echo \"exit: $?\")"
+      "Bash(echo \"exit: $?\")",
+      "PowerShell(cmd /c \"dir /a /s D:\\\\AppsSharp\\\\Standard_Platform\\\\SRC\\\\EqControl\\\\.vs 2>&1\")"
     ]
   }
 }

@@ -19,7 +19,6 @@
 |------|------|------|
 | SRC/TrimControl/ | ✅ 수정 가능 | 장비별 구현 영역 |
 | SRC/XCommonLib/ | ⚠️ 수정 시 사용자 확인 필수 | 모든 프로젝트 공유 기반 (신중) |
-| SRC_Native/ | ❌ 수정 금지 | 참고 전용 - C++ 네이티브 비교용 |
 | SRC_Backup/ | ❌ 수정 금지 | 백업 폴더 |
 | Bin/ | ❌ 수정 금지 | 빌드 산출물 |
 | Lib/ | ❌ 수정 금지 | 외부 라이브러리 |
@@ -28,15 +27,66 @@
 | Log/ | ❌ 수정 금지 | 실행 로그 (읽기만) |
 | docs/ | ✅ 수정 가능 | 문서 |
 
-### SRC_Native 활용 원칙
-- 읽기 전용 참고 자료 (수정/삭제/추가/리팩토링 모두 금지)
-- "SRC_Native에서 가져올 가치가 있는 것"은 SRC에 신규 구현으로 반영
-- SRC_Native 수정이 필요해 보이면 사용자에게 먼저 확인 요청
+## 새 장비 프로젝트 생성 절차 (표준)
+
+새 장비 프로젝트는 TrimControl을 템플릿으로 복사하여 생성한다.
+Visual Studio에서 새 프로젝트를 생성하지 않는다 — 결과물이 동일하고 복사 방식이 더 빠르고 안전하다.
+
+### 단계별 절차
+
+**1단계 — 폴더 복사**
+```powershell
+Copy-Item -Recurse SRC\TrimControl SRC\{NewProjectName}
+```
+
+**2단계 — 불필요한 폴더 삭제**
+```powershell
+Remove-Item -Recurse -Force SRC\{NewProjectName}\TrimControl\bin
+Remove-Item -Recurse -Force SRC\{NewProjectName}\TrimControl\obj
+Remove-Item -Recurse -Force SRC\{NewProjectName}\packages
+```
+
+**3단계 — 파일명 변경**
+```powershell
+Rename-Item SRC\{NewProjectName}\TrimControl.sln       {NewProjectName}.sln
+Rename-Item SRC\{NewProjectName}\TrimControl           {NewProjectName}
+Rename-Item SRC\{NewProjectName}\{NewProjectName}\TrimControl.csproj  {NewProjectName}.csproj
+```
+
+**4단계 — 텍스트 전체 치환** (모든 파일에서 "TrimControl" → "{NewProjectName}")
+```powershell
+Get-ChildItem -Recurse -File SRC\{NewProjectName} |
+  Where-Object { $_.Extension -match '\.(cs|csproj|sln|config|resx|settings)$' } |
+  ForEach-Object {
+    (Get-Content $_.FullName -Raw) -replace 'TrimControl', '{NewProjectName}' |
+    Set-Content $_.FullName -NoNewline
+  }
+```
+
+**5단계 — GUID 교체** (3곳 모두 새 GUID로 교체)
+```powershell
+$newGuid1 = [System.Guid]::NewGuid().ToString("B").ToUpper()   # .csproj용
+$newGuid2 = [System.Guid]::NewGuid().ToString("D").ToLower()   # AssemblyInfo용
+$newGuid3 = [System.Guid]::NewGuid().ToString("B").ToUpper()   # .sln용
+```
+- `{NewProjectName}.csproj` → `<ProjectGuid>` 교체
+- `Properties\AssemblyInfo.cs` → `[assembly: Guid(...)]` 교체
+- `{NewProjectName}.sln` → `SolutionGuid` 교체
+
+**6단계 — Visual Studio에서 빌드 확인**
+솔루션 열고 빌드 실행 (packages 폴더가 복사와 함께 포함되므로 NuGet 복원 불필요)
+
+### 주의사항
+- GUID는 텍스트 치환으로 바뀌지 않으므로 반드시 수동 교체
+- 두 프로젝트를 같은 솔루션에 넣을 일이 없더라도 GUID 교체를 권장
+- 새 프로젝트 폴더 추가 시 CLAUDE.md 폴더 권한 표에도 추가할 것
+
+---
 
 ## 코딩 규칙
 
 - XCommonLib는 변경에 신중 — 모든 프로젝트의 공유 기반
-- 새 장비 프로젝트 시작 시 TrimControl만 복사해서 커스터마이징
+- 새 장비 프로젝트 시작 시 위 절차대로 TrimControl을 복사하여 생성
 - 상태값 읽기/쓰기는 반드시 lock(SyncLock) 또는 XUnit 프로퍼티 경유
 - 알람 발생은 반드시 TnbDefine.SetAlarm(AlarmId) 경유 (직접 MessageBox 금지)
 - 설정 경로는 TnbDefine.BasePath 기준으로 파생 (하드코딩 금지)

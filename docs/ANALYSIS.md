@@ -1,7 +1,7 @@
 이 문서는 CLAUDE.md에서 @ 참조로 자동 로드됨
 
 # SEM_Trimmer 아키텍처 분석
-> 분석일: 2026-04-23  
+> 최초 작성: 2026-04-23 / **최종 갱신: 2026-05-03**  
 > 목적: 반도체/산업용 장비 범용 Base Code 완성을 위한 정밀 분석  
 > 요구사항: High-Speed / Non-stop / Reliability
 
@@ -278,19 +278,9 @@ catch (Exception e) { MessageBox.Show(e.ToString()); }
 **위험:** Non-stop 장비에서 운전자가 확인할 때까지 모든 제어 완전 정지  
 **해결:** `TnbDefine.SetAlarm(알람ID)` + `m_zMainLog.TextOut()` 로 대체
 
-### [위험-3] XCommon.BasePath 하드코딩
-**위치:** `XCommon.cs:58`
-```csharp
-public static string BasePath { get; } = @"D:\Applications#\SEM_Trimmer\Config\";
-```
-**위험:** XCommonLib가 특정 PC/경로에 결합 → 범용 라이브러리 파괴  
-**해결:**
-```csharp
-// 앱 초기화 시 주입
-public static void SetBasePath(string path) { _basePath = path; }
-// 또는
-public static string BasePath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Config");
-```
+### [위험-3] ~~XCommon.BasePath 하드코딩~~ — ✅ **2026-05-03 해결 완료**
+**해결 방식:** `XCommon.cs:271` `FindPlatformRoot()` 구현 — 실행 파일 상위 폴더를 타고 올라가며 `Bin/`+`Lib/` 폴더가 동시에 존재하는 위치를 플랫폼 루트로 결정. 어떤 PC/경로에서도 자동 탐지.  
+**추가:** `XCommon.SetLogPath(string)` 추가, `MainFrame.cs:65`에서 `ZConfig.Instance.System.LogPath`로 로그 경로 동적 주입하는 패턴 완성.
 
 ### [위험-4] 알람 발생마다 SQLite 연결 생성/해제
 **위치:** `ZAlarm.AddAlarm()` (ZAlarm.cs)
@@ -355,18 +345,107 @@ return _unitList[(int)nID];  // 범위 초과 시 IndexOutOfRangeException
 
 ---
 
-## 9. Base Code 완성을 위한 미구현 항목
+## 9. 현재 진행 현황 (2026-05-03 코드 직접 분석)
+
+### 9-1. 레이어별 완성도 요약
+
+| 레이어 | 완성도 | 비고 |
+|--------|--------|------|
+| XCommonLib (기반) | **85%** | 핵심 기능 완성, 일부 버그 잔존 |
+| TrimControl/Common | **70%** | 데이터/설정 구조 완성, 시퀀스 연결 미흡 |
+| TrimControl/Sequence | **35%** | 서브 시퀀스 2개만 실질 구현, ZMainSequence 미연결 |
+| TrimControl/Forms | **30%** | MaintenanceDioForm만 완성, AutoMainForm 빈 폼 |
+
+---
+
+### 9-2. 완성된 파일별 상세
+
+#### XCommonLib
+| 파일 | 상태 | 비고 |
+|------|------|------|
+| `XCommon.cs` | ✅ 완성 | `FindPlatformRoot()` 동적 경로, `SetLogPath()` 추가됨 |
+| `XSequence.cs` | ⚠️ 골격 완성 | CancellationToken 구조 있음, `Thread.Abort()` 잔존 |
+| `XUnit.cs` | ✅ 완성 | lock 패턴 정상 |
+| `XLog.cs` | ✅ 완성 | 롤링, Mirror, IDisposable 모두 구현 |
+| `XAjinMotionQI/Item` | ✅ 완성 | EtherCAT/SSCNET, 2ms 폴링 스레드 |
+| `XAjinDIO/Item` | ✅ 완성 | |
+| `XSqlite.cs` | ✅ 완성 | |
+| Forms (6개) | ✅ 완성 | Modal/Modaless 다이얼로그 |
+
+#### TrimControl/Common
+| 파일 | 상태 | 비고 |
+|------|------|------|
+| `TNBDefine.cs` | ✅ 완성 | DioIndex 288점, MotionId 17축, AlarmId, 경로 모두 정의 |
+| `ZConfig.cs` | ✅ 완성 | ZSystem/ZDrivers(HEATER,VISION_SW)/ZTeaching INI R/W |
+| `ZMainData.cs` | ⚠️ 미흡 | `_unitList`에 PreLoadPicker 미등록 (아래 주의-10 참조) |
+| `ZMainController.cs` | ⚠️ 미흡 | DIO/모션 초기화 연결됨, `MessageBox` 잔존 |
+| `ZAlarm.cs` | ⚠️ 미흡 | CSV 로드/Level 분류 정상, 매 알람 SQLite 연결 잔존 |
+| `ZEquipmentUnit.cs` | ✅ 완성 | `MANUAL_CMD_ID` 정의 |
+| `ZTeaching.cs` | ⚠️ 부분 완성 | LoadPicker 3좌표만 구현, UnloadPicker/Stage Save 미구현 |
+| `UnitLoadPicker.cs` | ✅ 완성 | |
+| `UnitPreLoadPicker.cs` | ✅ 완성 | |
+
+#### TrimControl/Sequence
+| 파일 | 상태 | 비고 |
+|------|------|------|
+| `ZMainSequence.cs` | ❌ 골격만 | AUTO/INITIALIZE 블록 비어있음, 서브 시퀀스 인스턴스 없음 |
+| `LoadPickerSequence.cs` | ⚠️ 상당부분 구현 | Auto step 0~800 구현, step 900 미완성, Initialize 미완성 |
+| `PreLoadPickerSequence.cs` | ⚠️ 상당부분 구현 | LoadPickerSequence와 거의 동일한 코드 (중복 문제) |
+| `TableSequence.cs` | ❌ 빈 클래스 | 클래스 선언만 |
+| `PreBufferSequence.cs` | ❌ 빈 클래스 | 클래스 선언만 |
+| `UnloadPickerSequence.cs` | ❌ 빈 클래스 | 클래스 선언만 |
+
+#### TrimControl/Forms
+| 파일 | 상태 | 비고 |
+|------|------|------|
+| `MainFrame.cs` | ✅ 완성 | 탭 네비게이션, 자식 폼 관리, 시퀀스 시작/종료, 로그 경로 주입 |
+| `MaintenanceDioForm.cs` | ✅ 완성 | 32점 페이지 단위 표시, Output 클릭 토글, 타이머 실시간 갱신 |
+| `AutoMainForm.cs` | ❌ 빈 폼 | `InitializeComponent()` 호출만 있음 |
+| 나머지 Forms (12개) | 🔍 미확인 | Config/History/Maintenance 계열 — 내용 추가 확인 필요 |
+
+---
+
+### 9-3. 신규 발견 문제
+
+#### [신규-10] ZMainSequence가 서브 시퀀스를 호출하지 않음 — **가장 큰 구조적 공백**
+`LoadPickerSequence`, `PreLoadPickerSequence`가 구현되어 있지만 `ZMainSequence.Sequence()` 내부에 인스턴스 생성 및 호출 코드가 없어 **런타임에서 실행되지 않는 상태**.
+
+```csharp
+// ZMainSequence에 아래와 같은 연결 코드가 없음
+private LoadPickerSequence _ldPickerSeq;
+private PreLoadPickerSequence _preLdPickerSeq;
+// → Sequence() 내에서 호출되어야 함
+```
+
+#### [신규-11] LoadPickerSequence ↔ PreLoadPickerSequence 코드 중복
+두 파일의 내용이 거의 동일 (복사 수준). 공통 베이스 클래스 또는 헬퍼 메서드로 추출해야 유지보수 가능.
+
+#### [신규-12] ZMainData._unitList에 PreLoadPicker 미등록
+`ZMainData._Initialize()` (ZMainData.cs:40~46) 에서 `_unitList.Add(_unitPreLoadPicker)` 코드가 없음.  
+→ `CheckInitialEnd()` 루프 검사에서 PreLoadPicker 초기화 완료가 무시됨.
+
+#### [신규-13] ZTeaching ReadFileData/WriteFileData 불완전
+`ReadFileData()`는 LoadPicker 3좌표만 읽음. UnloadPicker/Stage 좌표는 Read/Write 모두 미구현.
+
+---
+
+### 9-4. Base Code 완성을 위한 미구현 항목 (갱신)
 
 | 항목 | 현재 상태 | 우선순위 | 비고 |
 |------|----------|----------|------|
-| **E-STOP / Interlock** | `CheckInterlock()` 비어있음 | 최우선 | 안전 필수 |
+| **서브 시퀀스 연결** | `ZMainSequence`에 인스턴스 없음 | **최우선** | 실행 흐름 자체가 없음 |
+| **E-STOP / Interlock** | `CheckInterlock()` 비어있음 | **최우선** | 안전 필수 |
 | **Auto 시퀀스** | `RUN_MODE.AUTO` 블록 비어있음 | 높음 | 실제 공정 |
 | **Initialize 시퀀스** | `INITIALIZE_START` 블록 비어있음 | 높음 | 원점 복귀 |
+| **LoadPickerSeq.Initialize()** | `SeqPickerZHome()` 주석처리됨 | 높음 | 원점복귀 시퀀스 미구현 |
+| **ZMainData 유닛 등록** | PreLoadPicker 누락 | 높음 | 초기화 완료 판단 오류 원인 |
 | **Recovery 모드** | `RUN_MODE.RECOVERY` 정의만 | 중간 | 에러 복구 |
 | **WatchDog** | 없음 | 중간 | 시퀀스 생존 감시 |
 | **DIO 초기화** | `InitDIO()` 비어있음 | 중간 | 출력 초기 상태 |
+| **ZTeaching 나머지 좌표** | UnloadPicker/Stage R/W 미구현 | 중간 | |
 | **Lot 추적** | 데이터 구조만 존재 | 중간 | MES 연동 준비 |
-| **PreBuffer/Table 시퀀스** | 파일만 존재 (내용 미확인) | 낮음 | 스켈레톤 추정 |
+| **AutoMainForm UI** | 빈 폼 | 중간 | 자동 운전 화면 없음 |
+| **PreBuffer/Table/Unload 시퀀스** | 빈 클래스 3개 | 낮음 | |
 | **Host Communication** | 없음 | 낮음 | SECS/GEM 등 |
 
 ---
@@ -458,29 +537,35 @@ return _unitList[(int)nID];  // 범위 초과 시 IndexOutOfRangeException
 
 ---
 
-## 11. 개선 우선순위 로드맵
+## 11. 개선 우선순위 로드맵 (진행 현황 갱신)
 
 ```
 Phase 1 - 즉시 수정 (Reliability 위협 제거)
-  ① Thread.Abort() → CancellationToken 자발 종료로 교체
-  ② Sequence 스레드 내 MessageBox.Show() 제거
-  ③ XCommon.BasePath 하드코딩 → 동적 경로 주입
-  ④ CheckInterlock() 기본 구현 (E-STOP 최소)
-  ⑤ Rck 동글 try-catch 추가
+  ① Thread.Abort() → CancellationToken 자발 종료로 교체       ❌ 미완
+  ② Sequence 스레드 내 MessageBox.Show() 제거                 ❌ 미완
+  ③ XCommon.BasePath 하드코딩 → 동적 경로 주입               ✅ 완료 (2026-05-03)
+  ④ CheckInterlock() 기본 구현 (E-STOP 최소)                  ❌ 미완
+  ⑤ Rck 동글 try-catch 추가                                   ❌ 미완
+
+Phase 1-추가 - 실행 흐름 복구 (신규 발견)
+  ⑭ ZMainSequence에 서브 시퀀스 인스턴스 연결                 ❌ 미완
+  ⑮ ZMainData._unitList에 PreLoadPicker 등록                  ❌ 미완
 
 Phase 2 - 핵심 기능 구현 (Base Code 완성)
-  ⑥ Initialize 시퀀스 구현 (원점복귀 + 완료 판단)
-  ⑦ Auto 시퀀스 뼈대 구현
-  ⑧ Recovery 모드 구현
-  ⑨ WatchDog 구현
+  ⑥ Initialize 시퀀스 구현 (원점복귀 + 완료 판단)             ❌ 미완
+  ⑦ Auto 시퀀스 뼈대 구현                                     ❌ 미완
+  ⑧ Recovery 모드 구현                                        ❌ 미완
+  ⑨ WatchDog 구현                                             ❌ 미완
 
 Phase 3 - 안정화 (Non-stop 최적화)
-  ⑩ SQLite 연결 싱글톤화
-  ⑪ 스캔 타임 최적화 (Stopwatch 기반 가변 Sleep)
-  ⑫ GetSubUnit() 범위 검사 추가
-  ⑬ CheckInitialEnd() 루프 버그 수정
+  ⑩ SQLite 연결 싱글톤화                                      ❌ 미완
+  ⑪ 스캔 타임 최적화 (Stopwatch 기반 가변 Sleep)              ❌ 미완
+  ⑫ GetSubUnit() 범위 검사 추가                               ❌ 미완
+  ⑬ CheckInitialEnd() 루프 버그 수정                          ❌ 미완
+  ⑯ LoadPickerSeq / PreLoadPickerSeq 코드 중복 제거           ❌ 미완
+  ⑰ ZTeaching UnloadPicker/Stage R/W 완성                    ❌ 미완
 ```
 
 ---
 
-*이 문서는 Claude Code 분석 기준 2026-04-23 작성됨*
+*최초 작성: 2026-04-23 / 최종 갱신: 2026-05-03 (코드 직접 분석 반영)*
