@@ -5,7 +5,8 @@
       "PowerShell(Get-Item *)",
       "Bash(grep *)",
       "Bash(echo \"exit: $?\")",
-      "PowerShell(cmd /c \"dir /a /s D:\\\\AppsSharp\\\\Standard_Platform\\\\SRC\\\\EqControl\\\\.vs 2>&1\")"
+      "PowerShell(cmd /c \"dir /a /s D:\\\\AppsSharp\\\\Standard_Platform\\\\SRC\\\\EqControl\\\\.vs 2>&1\")",
+      "PowerShell(Rename-Item *)"
     ]
   }
 }

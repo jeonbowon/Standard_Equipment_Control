@@ -171,7 +171,7 @@ namespace EqControl.Sequence
             }
 			catch (Exception e)
 			{
-				MessageBox.Show(e.ToString());
+				SetLog($"[Exception] {e}");
 			}
 
 			Thread.Sleep(10);

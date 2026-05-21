@@ -23,7 +23,7 @@ namespace EqControl.Common
         public static string Config_Path   => XCommon.ConfigPath + "Config.cfg";
         public static string Teaching_Path => XCommon.ConfigPath + "Teaching.cfg";
         public static string AlarmMap_Path => XCommon.ConfigPath + "AlarmMap.csv";
-        public static string DataBase_Path => XCommon.ConfigPath + "Trimming.db";
+        public static string DataBase_Path => XCommon.ConfigPath + "Equipment.db";
         public static string Animation_Path => XCommon.ConfigPath + "Animation.cfg";
         public static string Image_Path    => XCommon.ConfigPath + @"Image\";
         public static string Recipe_Path   => XCommon.BasePath   + @"Recipe\";
